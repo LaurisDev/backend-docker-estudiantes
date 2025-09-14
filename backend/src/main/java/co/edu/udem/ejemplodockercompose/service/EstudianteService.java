@@ -22,4 +22,17 @@ public class EstudianteService {
     public Estudiante create(Estudiante estudiante) {
         return estudianteRepository.save(estudiante);
     }
+
+    public Estudiante update(Long id, Estudiante estudianteDetalles) {
+        return estudianteRepository.findById(id)
+                .map(estudiante -> {
+                    estudiante.setNombres(estudianteDetalles.getNombres());
+                    estudiante.setApellidos(estudianteDetalles.getApellidos());
+                    estudiante.setEmail(estudianteDetalles.getEmail());
+                    return estudianteRepository.save(estudiante);
+                })
+                .orElseThrow(() -> new RuntimeException("Estudiante no encontrado con id " + id));
+    }
+
+
 }
